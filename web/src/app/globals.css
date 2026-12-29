@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/*
+ * Identidade do Fechamento: papel de recibo (creme quente), tinta verde
+ * quase preta, um verde "pago" e um limão para destaque. Coral = atrasado,
+ * âmbar = pendente.
+ */
+@theme inline {
+  --color-paper: #f5f2ea;
+  --color-paper-2: #ece7db;
+  --color-card: #fffdf8;
+  --color-ink: #0f1f1a;
+  --color-ink-2: #2b3b35;
+  --color-muted: #6b776f;
+  --color-line: rgb(15 31 26 / 0.1);
+  --color-paid: #13795b;
+  --color-paid-soft: #d5eee2;
+  --color-lime: #d7f36a;
+  --color-late: #d9472b;
+  --color-late-soft: #fbe1d8;
+  --color-pending: #b7791f;
+  --color-pending-soft: #f8ead0;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Borda serrilhada de recibo (em cima e embaixo). */
+.receipt {
+  --dente: 10px;
+  background: var(--color-card);
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--dente) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--dente) 51% repeat-x;
+}
+
+/* Pontilhado entre descrição e valor, como em nota fiscal. */
+.leader {
+  flex: 1;
+  border-bottom: 1.5px dotted rgb(15 31 26 / 0.25);
+  margin: 0 0.5rem 0.3rem;
+}
+
+/* Grade de papel milimetrado no fundo do hero. */
+.grid-paper {
+  background-image:
+    linear-gradient(rgb(15 31 26 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 31 26 / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.shimmer {
+  background: linear-gradient(100deg, var(--color-paper-2) 30%, var(--color-card) 50%, var(--color-paper-2) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Foco visível para quem navega pelo teclado. */
+:focus-visible {
+  outline: 2px solid var(--color-paid);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .shimmer {
+    animation: none;
+  }
+}
